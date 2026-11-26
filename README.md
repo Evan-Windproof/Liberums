@@ -59,6 +59,19 @@ stop the QEMU process when finished. Missing tools produce explicit diagnostics.
 Source archives also build: Git is not needed to export their public headers.
 `CROSS_COMPILE=i686-elf-` can select a suitable cross toolchain.
 
+### Historical QEMU RAM-limit experiments
+
+Earlier development experiments recorded the following results:
+
+| Test configuration | Observed result |
+| --- | --- |
+| Liberums kernel only | **4 MiB** booted successfully; **1 MiB** stalled |
+| Liberums + Aelthuvor | **1.75 MiB** completed the tested run; **1.5 MiB** was partially successful |
+| Combined-system lower-bound exploration | Approximately **1448–1449 KiB** |
+
+These are historical results from specific QEMU test configurations, not guaranteed minimum requirements or a claim of stable operation at the lowest explored boundary. The documented default remains **32 MiB**.
+
+
 ## Run and debug
 
 ```sh
